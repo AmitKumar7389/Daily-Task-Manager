@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-effects">
+        <div class="gradient-orb orb1"></div>
+        <div class="gradient-orb orb2"></div>
+        <div class="gradient-orb orb3"></div>
+        <div class="glass-panel"></div>
+    </div>
+
+    <!-- Centered prompt watermark -->
+    <div id="centerPrompt" class="center-prompt">What's on your mind?</div>
+
+    <div class="container">
+        <!-- App Header Section -->
+        <div class="app-header">
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <div class="logo-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="logo-ring"></div>
+                </div>
+            </div>
+            <h1 class="gradient-text">Daily Task Manager</h1>
+            <p class="subtitle">Organize your day, achieve your goals</p>
+        </div>
+
+        <!-- Task Input Section -->
+        <div class="card add-task-card">
+            <div class="input-group">
+                <div class="input-wrapper effect-wrapper">
+                    <i class="fas fa-tasks"></i>
+                    <input type="text" id="taskInput" placeholder="What's on your mind today?">
+                    <div class="focus-indicator"></div>
+                </div>
+                <div class="input-wrapper effect-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="assigneeInput" placeholder="Assign to...">
+                    <div class="focus-indicator"></div>
+                </div>
+            </div>
+            <button onclick="addTask()" class="add-btn glass-button">
+                <i class="fas fa-plus"></i>
+                <span>Add Task</span>
+                <div class="button-effect"></div>
+            </button>
+        </div>
+
+        <!-- Task Statistics -->
+        <div class="stats-container glass-card">
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-list"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="totalTasks">0</span>
+                    <span class="stat-label">Total Tasks</span>
+                </div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="completedTasks">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-list-container glass-card">
+            <div class="list-header">
+                <h2>Your Tasks</h2>
+                <div class="list-actions">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Active</button>
+                    <button class="filter-btn">Completed</button>
+                </div>
+            </div>
+            <div class="task-list" id="taskList">
+                <!-- Tasks will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="glass-footer">
+        <p>Made with <i class="fas fa-heart pulse"></i> for better productivity</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
